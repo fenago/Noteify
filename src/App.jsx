@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Sparkles, FileText, CheckCircle, Brain, BookOpen, Presentation, Loader2, AlertCircle } from 'lucide-react';
+import { Sparkles, FileText, CheckCircle, Brain, BookOpen, Presentation, Loader2, AlertCircle, Sun, Moon } from 'lucide-react';
 import './index.css';
 
 // --- MOCK API OR LOCALIZED BACKEND STAND-IN ---
@@ -50,6 +50,15 @@ function App() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [result, setResult] = useState('');
   const [error, setError] = useState('');
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    } else {
+      document.documentElement.classList.remove('light-mode');
+    }
+  }, [theme]);
 
   const handleGenerate = async () => {
     setError('');
@@ -68,6 +77,19 @@ function App() {
 
   return (
     <div className="app-container">
+      <div className="theme-toggle-container">
+        <div className="theme-switch-wrapper">
+          <Moon size={16} />
+          <div 
+            className="theme-switch" 
+            onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
+          >
+            <div className="theme-knob" />
+          </div>
+          <Sun size={16} />
+        </div>
+      </div>
+
       <header className="app-header">
         <h1 className="logo-text">
           <Brain size={40} color="#3b82f6" /> Noteify
